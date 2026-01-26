@@ -10,6 +10,19 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emotion/css": "^11.13.5",
+    "@milkdown/core": "^7.18.0",
+    "@milkdown/crepe": "^7.18.0",
+    "@milkdown/ctx": "^7.18.0",
+    "@milkdown/plugin-automd": "^7.18.0",
+    "@milkdown/plugin-cursor": "^7.18.0",
+    "@milkdown/plugin-history": "^7.18.0",
+    "@milkdown/plugin-listener": "^7.18.0",
+    "@milkdown/plugin-trailing": "^7.18.0",
+    "@milkdown/preset-commonmark": "^7.18.0",
+    "@milkdown/preset-gfm": "^7.18.0",
+    "@milkdown/theme-nord": "^7.18.0",
+    "@milkdown/utils": "^7.18.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -23,8 +36,10 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "remark-parse": "^11.0.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
+    "unified": "^11.0.5",
     "vite": "^7.2.4"
   }
 }

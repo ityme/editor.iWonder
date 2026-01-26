@@ -1,0 +1,174 @@
+/* Milkdown 编辑器自定义样式 */
+
+.milkdown-editor {
+  width: 100%;
+  min-height: 100%;
+}
+
+/* 覆盖 Milkdown 默认样式以适配护眼纸张色 */
+.milkdown-editor .milkdown {
+  background: transparent;
+  padding: 0;
+}
+
+.milkdown-editor .ProseMirror {
+  background: transparent;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.75;
+  padding: 0;
+  outline: none;
+}
+
+.milkdown-editor .ProseMirror:focus {
+  outline: none;
+}
+
+/* 标题样式 - 蓝色系渐变背景 */
+.milkdown-editor h1 {
+  color: #1a1a1a;
+  background-color: rgba(59, 130, 246, 0.25);
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.milkdown-editor h2 {
+  color: #2a2a2a;
+  background-color: rgba(59, 130, 246, 0.20);
+  padding: 10px 14px;
+  border-radius: 5px;
+  margin-bottom: 14px;
+}
+
+.milkdown-editor h3 {
+  color: #2a2a2a;
+  background-color: rgba(59, 130, 246, 0.15);
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.milkdown-editor h4 {
+  color: #3a3a3a;
+  background-color: rgba(59, 130, 246, 0.11);
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.milkdown-editor h5 {
+  color: #3a3a3a;
+  background-color: rgba(59, 130, 246, 0.08);
+  padding: 5px 8px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+.milkdown-editor h6 {
+  color: #4a4a4a;
+  background-color: rgba(59, 130, 246, 0.05);
+  padding: 4px 8px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+/* 段落样式 */
+.milkdown-editor p {
+  color: #444;
+  margin: 12px 0;
+}
+
+/* 链接样式 */
+.milkdown-editor a {
+  color: #4a90d9;
+  text-decoration: none;
+}
+
+.milkdown-editor a:hover {
+  text-decoration: underline;
+}
+
+/* 代码块样式 */
+.milkdown-editor pre {
+  background-color: rgba(0, 0, 0, 0.04);
+  border-radius: 6px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.milkdown-editor code {
+  font-family: "Fira Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 14px;
+}
+
+.milkdown-editor :not(pre) > code {
+  background-color: rgba(0, 0, 0, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #c7254e;
+}
+
+/* 引用块样式 */
+.milkdown-editor blockquote {
+  border-left: 4px solid rgba(100, 100, 100, 0.3);
+  margin: 16px 0;
+  padding: 8px 16px;
+  background-color: rgba(0, 0, 0, 0.02);
+  color: #666;
+}
+
+/* 列表样式 */
+.milkdown-editor ul,
+.milkdown-editor ol {
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+.milkdown-editor li {
+  margin: 6px 0;
+  color: #444;
+}
+
+/* 分隔线样式 */
+.milkdown-editor hr {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  margin: 24px 0;
+}
+
+/* 表格样式 */
+.milkdown-editor table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.milkdown-editor th,
+.milkdown-editor td {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.milkdown-editor th {
+  background-color: rgba(0, 0, 0, 0.04);
+  font-weight: 600;
+}
+
+.milkdown-editor tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* 图片样式 */
+.milkdown-editor img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 12px 0;
+}
+
+/* 任务列表样式 */
+.milkdown-editor input[type="checkbox"] {
+  margin-right: 8px;
+}

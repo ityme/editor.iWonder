@@ -1,0 +1,28 @@
+/* 占位符样式 */
+.i-placeholder {
+  display: inline;
+  width: 0;
+  height: 0;
+  /* user-select: none; */
+  pointer-events: none;
+  position: relative;
+}
+
+/* 可选：为调试添加可视边界（默认隐藏） */
+.i-placeholder.debug {
+  background-color: rgba(255, 0, 0, 0.1);
+  width: 1px;
+  height: 1em;
+}
+
+/* 光标可以停靠在占位符上 */
+.i-placeholder:focus {
+  outline: none;
+}
+
+.i-placeholder::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
