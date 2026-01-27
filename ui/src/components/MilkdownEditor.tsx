@@ -11,17 +11,13 @@ import { nord } from "@milkdown/theme-nord";
 import "@milkdown/theme-nord/style.css";
 import "./MilkdownEditor.css";
 
-// 自定义插件：解决 mark 边界光标跳出问题
-import { markBoundaryPlugin } from "../plugins/markBoundaryPlugin";
-import "../plugins/placeholderStyles.css";
-
 interface MilkdownEditorProps {
   defaultValue?: string;
   onChange?: (content: string) => void;
 }
 
 const MilkdownEditor: React.FC<MilkdownEditorProps> = ({
-  defaultValue = "# 欢迎使用 iWonder Editor\n\n这是 **Milkdown Core** 版本，支持智能标签删除功能。\n\n## 新功能说明\n\n### 成对标签删除\n- 在 `行内代码`、**粗体**、*斜体* 等标签内\n- 按 **Ctrl+Backspace** (Win) 或 **Cmd+Backspace** (Mac) 可删除样式但保留内容\n\n### 标题一键删除\n- 在 ### 标题行首按 **Backspace** 可一次性删除整个标题样式\n- 不再需要依次删除 ### -> ## -> #\n\n### 测试区域\n\n试试这些功能：\n- `console.log()` ← 在此按 Ctrl+Backspace\n- **重要提示** ← 在此按 Ctrl+Backspace  \n- *斜体文本* ← 在此按 Ctrl+Backspace\n\n### 标题测试\n\n在下面标题的行首按 Backspace 测试：\n\n#### 这是四级标题\n##### 这是五级标题\n###### 这是六级标题\n\n## 其他功能\n\n```javascript\nconsole.log('Hello, Milkdown Core!');\n```\n\n> 引用块示例\n\n- [ ] 任务列表\n- [x] 已完成任务\n",
+  defaultValue = "# 欢迎使用 iWonder Editor\n\n这是 **Milkdown Core** 版本，基于 Milkdown 编辑器。\n\n## 功能特性\n\n### Markdown 支持\n- 标准的 Markdown 语法支持\n- GitHub 风格扩展（表格、任务列表等）\n- 行内代码：`console.log('Hello')`\n- **粗体文本**和*斜体文本*\n\n### 编辑功能\n- 撤销/重做功能\n- 实时 Markdown 预览\n- 智能光标定位\n\n### 测试区域\n\n尝试编辑以下内容：\n- `console.log('测试代码')`\n- **重要提示**\n- *斜体文本*\n\n多行代码示例：使用 `npm install` 命令安装依赖，然后运行 `npm run dev` 启动开发服务器。\n\n## 标题层级\n\n### 三级标题\n#### 四级标题\n##### 五级标题\n###### 六级标题\n\n## 代码块\n\n```javascript\nconsole.log('Hello, Milkdown!');\nconst editor = new MilkdownEditor();\n```\n\n## 引用和列表\n\n> 这是一个引用块示例，包含行内代码 `React.createElement`。\n\n- [ ] 待办事项\n- [x] 已完成事项\n- 普通列表项\n",
   onChange,
 }) => {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -53,8 +49,7 @@ const MilkdownEditor: React.FC<MilkdownEditorProps> = ({
       .use(listener) // 内容变化监听
       .use(automd) // 自动 Markdown 标记同步（解决先输入标签再填内容的问题）
       .use(cursor) // 光标插件
-      .use(trailing) // 在文档末尾自动添加段落，便于光标跳出
-      .use(markBoundaryPlugin); // 解决 mark 边界光标跳出问题
+      .use(trailing); // 在文档末尾自动添加段落，便于光标跳出
 
     editor.create().then(() => {
       editorInstanceRef.current = editor;

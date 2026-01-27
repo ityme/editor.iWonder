@@ -172,3 +172,19 @@
 .milkdown-editor input[type="checkbox"] {
   margin-right: 8px;
 }
+
+/* 自定义行内代码空格样式 */
+.inline-code-prefix-space,
+.inline-code-suffix-space {
+  color: rgba(0, 0, 0, 0.3);
+  font-size: 0.9em;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 当行内代码被选中或聚焦时，高亮空格 */
+.milkdown-editor .ProseMirror-selectednode .inline-code-prefix-space,
+.milkdown-editor .ProseMirror-selectednode .inline-code-suffix-space {
+  background-color: rgba(52, 152, 219, 0.2);
+  border-radius: 2px;
+}
