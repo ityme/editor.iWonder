@@ -3,20 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Milkdown Markdown Editor</title>
+    <title>Milkdown Crepe</title>
   </head>
   <body>
     <main class="app-shell">
-      <section class="editor-panel" aria-label="Markdown editor">
-        <div class="editor-toolbar" aria-label="Markdown formatting">
-          <button class="toolbar-button toolbar-button-italic" type="button" data-command="italic" title="Italic" aria-label="Italic">
-            I
-          </button>
-          <button class="toolbar-button" type="button" data-command="link" title="Link" aria-label="Link">
-            Link
-          </button>
+      <header class="topbar">
+        <div>
+          <h1>Milkdown Crepe</h1>
+          <p>Browser-ready Markdown editor</p>
         </div>
-        <div id="markdown-editor" class="editor-host"></div>
+        <span id="editor-status" class="status" aria-live="polite">Loading</span>
+      </header>
+      <section class="editor-wrap" aria-label="Milkdown Crepe editor">
+        <div id="crepe-editor"></div>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
