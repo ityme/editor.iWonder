@@ -8,6 +8,10 @@ export interface MarkdownEditorHandle {
   destroy: () => Promise<void>;
 }
 
+export function getMarkdownEditorRoot(): HTMLElement | null {
+  return document.querySelector<HTMLElement>('#markdown-editor');
+}
+
 export async function createMarkdownEditor(root: HTMLElement | null): Promise<MarkdownEditorHandle> {
   if (!root) {
     throw new Error('Markdown editor mount element is required');

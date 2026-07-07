@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createMarkdownEditor } from './createMarkdownEditor';
+import { createMarkdownEditor, getMarkdownEditorRoot } from './createMarkdownEditor';
 
 import { defaultMarkdown } from './defaultMarkdown';
 import { markdownEditorPluginGroups, markdownEditorPlugins } from './plugins';
@@ -94,5 +94,19 @@ describe('createMarkdownEditor', () => {
 
     expect(handle.root).toBe(root);
     expect(coreMocks.destroy).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('getMarkdownEditorRoot', () => {
+  it('finds the markdown editor mount element', () => {
+    document.body.innerHTML = '<div id="markdown-editor"></div>';
+
+    expect(getMarkdownEditorRoot()).toBe(document.querySelector('#markdown-editor'));
+  });
+
+  it('returns null when the markdown editor mount element is missing', () => {
+    document.body.innerHTML = '';
+
+    expect(getMarkdownEditorRoot()).toBeNull();
   });
 });
