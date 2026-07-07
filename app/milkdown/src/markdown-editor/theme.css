@@ -98,6 +98,14 @@
   text-underline-offset: 0.18em;
 }
 
+.milkdown .ProseMirror em {
+  font-style: italic;
+}
+
+.milkdown .ProseMirror strong {
+  font-weight: 700;
+}
+
 .milkdown .ProseMirror hr {
   height: 1px;
   margin: 2em 0;

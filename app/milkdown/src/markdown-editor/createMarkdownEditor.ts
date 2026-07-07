@@ -1,10 +1,13 @@
-import { Editor, defaultValueCtx, rootCtx } from '@milkdown/kit/core';
+import { Editor, commandsCtx, defaultValueCtx, rootCtx } from '@milkdown/kit/core';
+import { toggleEmphasisCommand, toggleLinkCommand } from '@milkdown/kit/preset/commonmark';
 
 import { defaultMarkdown } from './defaultMarkdown';
 import { markdownEditorPlugins } from './plugins';
 
 export interface MarkdownEditorHandle {
   root: HTMLElement;
+  setLink: (href: string) => boolean;
+  toggleItalic: () => boolean;
   destroy: () => Promise<void>;
 }
 
@@ -28,6 +31,18 @@ export async function createMarkdownEditor(root: HTMLElement | null): Promise<Ma
 
   return {
     root,
+    setLink: (href) => {
+      const normalizedHref = href.trim();
+
+      if (!normalizedHref) {
+        return false;
+      }
+
+      return editor.action((ctx) =>
+        ctx.get(commandsCtx).call(toggleLinkCommand.key, { href: normalizedHref }),
+      );
+    },
+    toggleItalic: () => editor.action((ctx) => ctx.get(commandsCtx).call(toggleEmphasisCommand.key)),
     destroy: async () => {
       await editor.destroy();
     },
