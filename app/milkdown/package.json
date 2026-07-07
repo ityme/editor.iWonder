@@ -1,0 +1,21 @@
+{
+  "name": "editor-iwonder-milkdown",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@milkdown/kit": "7.21.2",
+    "vite": "^7.0.0",
+    "typescript": "^5.8.0"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.0"
+  }
+}
