@@ -8,9 +8,9 @@ import { trailing } from '@milkdown/kit/plugin/trailing';
 import { commonmark } from '@milkdown/kit/preset/commonmark';
 import { gfm } from '@milkdown/kit/preset/gfm';
 
-type MarkdownEditorPlugin = MilkdownPlugin | MilkdownPlugin[];
+type MarkdownEditorPluginGroup = MilkdownPlugin | MilkdownPlugin[];
 
-export const markdownEditorPlugins: MarkdownEditorPlugin[] = [
+export const markdownEditorPluginGroups: MarkdownEditorPluginGroup[] = [
   commonmark,
   gfm,
   history,
@@ -20,3 +20,5 @@ export const markdownEditorPlugins: MarkdownEditorPlugin[] = [
   indent,
   trailing,
 ];
+
+export const markdownEditorPlugins: MilkdownPlugin[] = markdownEditorPluginGroups.flat();
